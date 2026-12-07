@@ -1,0 +1,56 @@
+RADU Eliza Andreea 315CC - 120/120
+
+structuri:
+- node_TDoubleLinkedList: structura nodului in lista dublu inlantuita
+                          (stocheaza efectiv fisierele)
+- list_node: structura nodului in lista de referinte
+            (o lista simplu inlanutuita atasata nodurilor terminale)
+- Trie: structura arborelui de cuvinte-cheie (fiecare nod contine un vector de
+        27 de pointeri pentru 26 de litere si un terminator)
+- MaxHeap: structura pentru max-heap (elementele sunt ordonate descrescator
+          dupa scor si crescator lexicografic)
+
+functii ajutatoare:
+- create_and_add_file_to_the_list: creeaza un fisier dandu-i-se datele si il
+                                  adauga la lista
+- delete_ref: sterge referinta catre un fisier din nodul terminal al cuvantului
+- init(): initializeaza arborele
+- insert: adauga un cuvant-cheie in arbore si ii asociaza un fisier dat
+- remove_file_from_trie: stergem fisierul din listele de referinta
+- init_heap: initializam heap-ul
+- insert_heap: inseram un fisier in heap
+- extract_max: extrage fisierul cel mai relevant si reface heap-ul
+- File_word_list: gaseste lista de fisiere a unui cuvant
+- all_files_from_subtree: aduna toate fisierele unice dintr-un subarbore
+                          intr-o lista noua
+- File_prefix_list: gaseste lista de fisiere a unui prefix
+- print_ids_in_order: afiseaza lexicografic id-urile fisierelor unui cuvant,
+                      folosind Bubble-Sort si schimband doar referintele
+                      fisierelor, nu nodurile in sine
+- remove_word_from_Trie: eliminam un cuvant din arbore
+
+functii din problema:
+- ADD: adauga un nou fisier in sistem, iar pentru fiecare cuvant-cheie
+      se creeaza calea in arbore
+- DEL: sterge fisierul cu identificatorul dat
+- ADDKW: adauga un cuvant-cheie unui fisier existent
+- DELKW: sterge un cuvant-cheie dintr-un fisier existent
+- FIND: afiseaza toate fisierele care contin un cuvant-cheie dat,
+        coborand in arbore si accesand lista de referinte,
+        pe care mai apoi o sorteaza lexicografic
+- TOPK: determina cele mai relevante k fisiere asociate cuvantului
+        respectiv (construieste dinamic un Max-Heap doar din referintele
+        asociate cuvantului cautat; scorul mai mare si id-ul mai mic
+        reprezinta prioritatea mai mare)
+- PRINT: afiseaza toate cuvintele-cheie din arbore, in ordine lexicografica
+        obtinuta din parcurgerea In-Ordine a arborelui
+- PREFIX: determina toate cuvintele-cheie din arbore care au prefixul dat
+          (utilizeaza o fnctie recursiva de tip DFS - all_files_from_subtree,
+          coborand pe calea prefixului dat si vizitand intregul subarbore)
+
+compilare si rulare:
+- makefile: contine build (compilarea surselor si generarea fisierului
+            search_index), clean (stergerea fisierelor obiect
+            si a executabilului) si run (executa codul)
+- I/O: programul citeste datele din fisierul indexare.in si afiseaza
+      rezultatele in indexare.out
